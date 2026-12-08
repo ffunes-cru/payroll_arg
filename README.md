@@ -29,20 +29,22 @@ Leer en este orden. Los diagramas son [Mermaid](https://mermaid.js.org/): GitHub
 | Documento | Para qué |
 |---|---|
 | [Conceptos](docs/conceptos.md) | El negocio, jornalizados vs. mensualizados, glosario y un recibo de referencia paso a paso. Empezar acá. |
+| [Guía de uso](docs/usuario/guia.md) | Para quien liquida: una página por tarea (alta de empleados, quincena, novedades, revisar, exportar, cerrar, vacaciones, SAC, final, Ganancias). |
+| [Escenarios de prueba](docs/usuario/escenarios.md) | Ocho ejercicios con empleados ficticios y sus [resultados esperados](docs/usuario/resultados.md) (**generados**). |
+| [Administración](docs/administracion/puesta-en-marcha.md) | Para quien configura: puesta en marcha, compañía, convenios, calendarios, Ganancias, permisos, varias compañías, instancia de prueba y problemas comunes. |
 | [Liquidación](docs/liquidacion.md) | Cómo se calcula cada concepto, con su norma: haberes, retenciones, contribuciones, Ganancias, SAC, vacaciones, final. |
-| [Flujos](docs/flujos.md) | El mes del liquidador, el lote paso a paso, de dónde sale cada novedad, vacaciones, SAC, final, Ganancias y exportaciones. |
+| [Flujos](docs/flujos.md) | Tipos de lote, estados de un lote y de dónde sale cada novedad. |
 | [Arquitectura](docs/arquitectura.md) | Qué hace cada archivo, cómo se calcula un recibo, decisiones de diseño y puntos de extensión. |
 | [Conceptos de Odoo](docs/odoo.md) | Las piezas de Odoo y de `payroll` (OCA) que usa el módulo. |
-| [Operación](docs/operacion.md) | Puesta en marcha, parámetros de la compañía, importar novedades, comandos y problemas comunes. |
-| [Tests](docs/tests.md) | Cómo están hechos los tests (sintaxis, ORM, `Form`, permisos) y cómo correrlos, con enlaces a la documentación de Odoo. |
-| [Seguridad](docs/seguridad.md) | Qué permiso darle a cada persona, qué ve cada perfil y cómo funciona con varias compañías. |
+| [Seguridad](docs/seguridad.md) | Cómo están hechos los permisos y qué necesita un modelo nuevo. |
 | [Recetas](docs/recetas.md) | Agregar un concepto, una novedad o un parámetro, cambiar una fórmula y cómo documentar el código. |
+| [Tests](docs/tests.md) | Cómo están hechos los tests (sintaxis, ORM, `Form`, permisos) y cómo correrlos, con enlaces a la documentación de Odoo. |
+| [Operación](docs/operacion.md) | Comandos frecuentes y cómo se genera el sitio de documentación. |
+| [Referencia](docs/referencia.md) | **Generada** desde Odoo: estructuras, reglas con su código, novedades, modelos, campos, permisos y quién llama a cada método. |
+| [Código](https://ffunes-cru.github.io/payroll_arg/codigo/) | Una página por archivo Python, con el docstring, el código y el grafo de llamadas de cada función. Sólo en el sitio web: se genera con cada commit en `main`. |
 | [Revisión](docs/revision.md) | Revisión de código y legal: errores de cálculo, exportaciones y usabilidad, con gravedad y propuesta. |
 | [Decisiones](docs/decisiones.md) | Decisiones de negocio confirmadas (D1, D2…). |
 | [Preguntas abiertas](docs/pendientes.md) | Lo que falta decidir con el liquidador y el estudio (P1, P2…), con ejemplo y opciones. |
-| [Documentación de usuario](docs/usuario/README.md) | Guía de uso, escenarios de prueba con resultados esperados y cómo preparar una instancia de prueba. |
-| [Referencia](docs/referencia.md) | **Generada** desde Odoo: estructuras, reglas con su código, novedades, modelos, campos, permisos y quién llama a cada método. |
-| [Código](https://ffunes-cru.github.io/payroll_arg/codigo/) | Una página por archivo Python, con el docstring, el código y el grafo de llamadas de cada función. Sólo en el sitio web: se genera con cada commit en `main`. Local: ver [Operación](docs/operacion.md#comandos-frecuentes). |
 
 ## Inicio rápido
 
@@ -59,7 +61,7 @@ git clone --recurse-submodules <url> addons/payroll_arg
 ```
 
 Después de instalar: completar los parámetros de la compañía, convenios, categorías, feriados y la
-escala de Ganancias (ver [Operación](docs/operacion.md#puesta-en-marcha)).
+escala de Ganancias (ver [Poner en marcha el módulo](docs/administracion/puesta-en-marcha.md)).
 
 ## Licencia
 

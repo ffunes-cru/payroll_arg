@@ -49,9 +49,9 @@ periodicidad, y una restricción impide combinar un jornalizado con una estructu
 
 | Rol | Dónde trabaja | Qué hace |
 |---|---|---|
-| Liquidador de sueldos (grupo de nómina) | *Nómina › Lotes* y *Nómina Argentina* | Arma los lotes, carga novedades, calcula, revisa, confirma y exporta. |
+| Liquidador de sueldos (grupo de nómina) | *Haberes ‣ Procesamiento de liquidaciones* y *Haberes ‣ Nómina Argentina* | Arma los lotes, carga novedades, calcula, revisa, confirma y exporta. |
 | Responsable de RR. HH. | Empleados, Contratos, Ausencias, Asistencias | Mantiene fichas, contratos, categorías, licencias aprobadas y fichadas. |
-| Administrador | *Nómina Argentina › Configuración* y la compañía | Alícuotas, tope, detracción, coeficientes, seguros, escala de Ganancias, convenios y categorías. |
+| Administrador | *Haberes ‣ Nómina Argentina* y la compañía | Alícuotas, tope, detracción, coeficientes, seguros, escala de Ganancias, convenios y categorías. |
 
 ## Glosario
 

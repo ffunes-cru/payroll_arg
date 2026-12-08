@@ -1,5 +1,8 @@
 # Flujos
 
+Qué tipos de lote hay, por qué estados pasa un lote y de dónde sale cada novedad. El paso a paso de cada tarea,
+con los botones y menús, está en la [guía de uso](usuario/guia.md).
+
 ## El mes de un liquidador
 
 ```mermaid
@@ -88,7 +91,7 @@ cálculo nunca las modifica, así que recalcular no pierde datos.
 - **Matriz del lote** (*Novedades*): una fila por empleado y una columna por código, en dos tablas:
   horas / días / cantidades e importes ($).
 - **CSV** (*Importar Novedades (CSV)*): una fila por empleado (legajo, CUIL o nombre) y una columna
-  por código. Ver [Operación](operacion.md#importar-novedades).
+  por código. Ver [Importar novedades desde un CSV](usuario/novedades-importar.md).
 - **Recibo**, pestaña de entradas.
 
 *Recargar Novedades del Período* (en el lote o en el recibo) vuelve a leer calendario, licencias,

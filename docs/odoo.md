@@ -65,11 +65,11 @@ módulo y para quién: [Seguridad](seguridad.md).
 
 ### Cómo se evalúa una regla de registro
 
-```xml
-<field name="domain_force">['|', ('company_id', '=', False), ('company_id', 'in', company_ids)]</field>
-```
+Las reglas del módulo están en [`security/payroll_arg_security.xml`](../security/payroll_arg_security.xml). Las
+de compañía tienen todas la misma forma: el registro no tiene compañía, o su compañía está entre las del
+usuario.
 
-El `domain_force` es un [dominio](https://www.odoo.com/documentation/19.0/developer/reference/backend/orm.html#reference-orm-domains): una lista de condiciones
+El `domain_force` de cada regla es un [dominio](https://www.odoo.com/documentation/19.0/developer/reference/backend/orm.html#reference-orm-domains): una lista de condiciones
 `(campo, operador, valor)`; `'|'` delante de dos condiciones es un "o".
 
 - **Lo que está entre comillas a la izquierda es un campo** del registro filtrado (`company_id` del
