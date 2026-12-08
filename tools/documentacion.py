@@ -2,8 +2,8 @@
 Herramientas de documentación del módulo: verificación de docstrings y referencia generada.
 
 1. **Docstrings** (faltantes()): todo módulo, clase y función de Python tiene docstring; cada parámetro
-   tiene `@param` y cada función que devuelve un valor tiene `@return`. Es el formato que lee Doxygen
-   (docs/Doxyfile). El test tests/test_documentacion.py falla si falta algo. `payroll_arg_attendance`
+   tiene `@param` y cada función que devuelve un valor tiene `@return` (etiquetas de Doxygen; el
+   sitio de documentación muestra el docstring tal cual). El test tests/test_documentacion.py falla si falta algo. `payroll_arg_attendance`
    usa las mismas funciones con su propia carpeta.
 
 2. **Referencia** (generar() / escribir()): docs/referencia.md se arma con los metadatos del ORM

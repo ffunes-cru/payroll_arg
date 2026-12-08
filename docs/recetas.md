@@ -65,8 +65,8 @@ Ver [Tests](tests.md): anatomía, ORM, `Form`, permisos y cómo correrlos.
 
 ## Documentar código
 
-El código se documenta en formato **Doxygen**, en español (mismo criterio que `cotizador` y
-`posventa`). `tests/test_documentacion.py` falla si falta algo; `tools/documentacion.py` dice
+El código se documenta con las etiquetas de **Doxygen** (`@file`, `@param`, `@return`…), en español. Las
+páginas de [código](codigo/index.md) del sitio muestran cada docstring tal cual está escrito. `tests/test_documentacion.py` falla si falta algo; `tools/documentacion.py` dice
 exactamente qué.
 
 - **Archivo:** empieza con un docstring `@file` que dice qué contiene.
@@ -74,7 +74,7 @@ exactamente qué.
   la LCT, ley, CCT). Las unidades de los importes (pesos, horas, días).
 - **Parámetros:** `@param` por cada uno; `@return` si devuelve algo; `@throws` para los errores que ve el
   usuario.
-- **Problemas conocidos:** `@bug <id>` con el id de [revisión](revision.md). Doxygen arma la lista de bugs.
+- **Problemas conocidos:** `@bug <id>` con el id de [revisión](revision.md). Se listan con `grep -rn "@bug" models wizard`.
 - **Constantes de módulo:** comentario `##` arriba.
 - **Reglas salariales** (XML): comentario `#` al principio del código Python con el concepto, la norma
   y los ids de la revisión que la afectan.

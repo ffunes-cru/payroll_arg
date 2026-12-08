@@ -24,7 +24,7 @@ Liquidación de sueldos argentina sobre el módulo `payroll` de OCA:
 **Sitio web:** <https://ffunes-cru.github.io/payroll_arg/> (se publica solo con cada cambio en `main`).
 
 Leer en este orden. Los diagramas son [Mermaid](https://mermaid.js.org/): GitHub, GitLab, VS Code (con
-*Markdown Preview Mermaid Support*) y el HTML de Doxygen los dibujan solos.
+*Markdown Preview Mermaid Support*) y el sitio web los dibujan solos.
 
 | Documento | Para qué |
 |---|---|
@@ -42,7 +42,7 @@ Leer en este orden. Los diagramas son [Mermaid](https://mermaid.js.org/): GitHub
 | [Preguntas abiertas](docs/pendientes.md) | Lo que falta decidir con el liquidador y el estudio (P1, P2…), con ejemplo y opciones. |
 | [Documentación de usuario](docs/usuario/README.md) | Guía de uso, escenarios de prueba con resultados esperados y cómo preparar una instancia de prueba. |
 | [Referencia](docs/referencia.md) | **Generada** desde Odoo: estructuras, reglas con su código, novedades, modelos, campos, permisos y quién llama a cada método. |
-| [Código (Doxygen)](https://ffunes-cru.github.io/payroll_arg/api/) | Cada clase y función documentada, con grafos de llamadas y la lista de bugs conocidos. Se publica con cada commit en `main`; local: `doxygen docs/Doxyfile` → `docs/api/html/index.html`. |
+| [Código](https://ffunes-cru.github.io/payroll_arg/codigo/) | Una página por archivo Python, con el docstring, el código y el grafo de llamadas de cada función. Sólo en el sitio web: se genera con cada commit en `main`. Local: ver [Operación](docs/operacion.md#comandos-frecuentes). |
 
 ## Inicio rápido
 
