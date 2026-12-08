@@ -1,7 +1,7 @@
 # Tests: cómo están hechos y cómo leerlos
 
 Los tests son la red de seguridad del módulo: cada arreglo de la [revisión](revision.md) entra con el
-test que reproduce el problema, y cada paso de la [guía de usuario](usuario/guia.md) tiene el suyo.
+test que reproduce el problema, y cada paso de la [guía de uso](usuario/guia.md) tiene el suyo.
 Esta página explica la sintaxis para poder leerlos y escribir nuevos.
 
 Documentación oficial: [Testing Odoo](https://www.odoo.com/documentation/19.0/developer/reference/backend/testing.html#testing-python-code)
@@ -11,45 +11,32 @@ y [ORM](https://www.odoo.com/documentation/19.0/developer/reference/backend/orm.
 
 | Archivo | Prueba |
 |---|---|
-| `tests/test_recibos_referencia.py` | Los dos recibos de referencia UOM, al centavo. |
-| `tests/test_novedades.py` | La carga de novedades (calendario, lote, CSV) y el cálculo de quincenas y meses. |
-| `tests/test_escenarios.py` | Los escenarios de la guía y que `docs/usuario/resultados.md` siga al cálculo. |
-| `tests/test_guia_usuario.py` | La guía de usuario paso a paso, con `Form` (como la interfaz). |
-| `tests/test_seguridad.py` | Qué ve cada perfil y cada compañía ([Seguridad](seguridad.md)). |
-| `tests/test_documentacion.py` | Que todo el código esté documentado y que `docs/referencia.md` esté al día. |
+| [`tests/test_recibos_referencia.py`](../tests/test_recibos_referencia.py) | Los dos recibos de referencia UOM, al centavo. |
+| [`tests/test_novedades.py`](../tests/test_novedades.py) | La carga de novedades (calendario, lote, CSV) y el cálculo de quincenas y meses. |
+| [`tests/test_escenarios.py`](../tests/test_escenarios.py) | Los escenarios de la guía y que `docs/usuario/resultados.md` siga al cálculo. |
+| [`tests/test_guia_usuario.py`](../tests/test_guia_usuario.py) | La guía de usuario paso a paso, con `Form` (como la interfaz). |
+| [`tests/test_seguridad.py`](../tests/test_seguridad.py) | Qué ve cada perfil y cada compañía ([Seguridad](seguridad.md)). |
+| [`tests/test_documentacion.py`](../tests/test_documentacion.py) | Que todo el código esté documentado y que `docs/referencia.md` esté al día. |
 | `payroll_arg_attendance/tests/` | Horas desde fichadas y documentación del módulo de asistencias. |
 
 ## Anatomía de un test
 
-```python
-from odoo.exceptions import AccessError
-from odoo.tests import Form, TransactionCase, tagged
+Todos los tests del módulo tienen la misma forma. Conviene leer esta sección con
+[`tests/test_seguridad.py`](../tests/test_seguridad.py) abierto: la clase `TestSeguridad` tiene las cinco
+partes.
 
-
-@tagged("post_install", "-at_install")      # (1)
-class TestSeguridad(TransactionCase):       # (2)
-    """Qué prueba la clase."""
-
-    @classmethod
-    def setUpClass(cls):                    # (3)
-        super().setUpClass()
-        cls.empleado = cls.env["hr.employee"].create({"name": "X"})
-
-    def test_rrhh_no_ve_el_cbu(self):       # (4)
-        """Qué prueba este método (sale en el log)."""
-        with self.assertRaises(AccessError):  # (5)
-            self.env(user=self.rrhh)["hr.employee"].browse(self.empleado.id).read(["cbu"])
-```
-
-1. **Etiquetas** ([tags](https://www.odoo.com/documentation/19.0/developer/reference/backend/testing.html#reference-testing-tags)):
+1. **Etiquetas**, el decorador `@tagged("post_install", "-at_install")` sobre la clase
+   ([tags](https://www.odoo.com/documentation/19.0/developer/reference/backend/testing.html#reference-testing-tags)):
    `post_install` corre el test con todos los módulos instalados; `-at_install` lo saca de la
    instalación. Así ven las vistas y reglas de `payroll_arg_attendance` y de OCA.
-2. **`TransactionCase`**: cada test corre en una transacción que se **deshace** al terminar. Nada de
-   lo que crea queda en la base, y los tests no dependen del orden.
+2. **`TransactionCase`**, la clase de la que hereda: cada test corre en una transacción que se **deshace**
+   al terminar. Nada de lo que crea queda en la base, y los tests no dependen del orden.
 3. **`setUpClass`**: prepara los datos **una vez** para todos los tests de la clase (empleados, lotes,
    usuarios). Quedan como `cls.xxx` / `self.xxx`.
-4. **Métodos `test_…`**: cada uno es un test. El docstring dice qué se prueba, en una oración.
-5. **Aserciones** de `unittest`:
+4. **Métodos `test_…`**: cada uno es un test. El docstring dice qué se prueba, en una oración, y sale en
+   el log.
+5. **Aserciones** de `unittest`, por ejemplo `with self.assertRaises(AccessError):` alrededor de una lectura
+   que el usuario no puede hacer:
 
 | Aserción | Falla si… |
 |---|---|
@@ -78,12 +65,9 @@ El último argumento (`msg`) se muestra si falla: conviene pasar el código del 
 
 ## `Form`: probar como la interfaz
 
-```python
-form = Form(self.env["hr.payslip"])       # formulario nuevo, con su vista
-form.employee_id = empleado                # dispara los onchange, como al elegir en pantalla
-form.date_from = "2026-08-01"
-recibo = form.save()
-```
+El test `test_g1_recibo_nuevo_por_formulario` de
+[`tests/test_guia_usuario.py`](../tests/test_guia_usuario.py) crea un recibo como lo haría una persona: abre el
+formulario con `Form(self.env["hr.payslip"])`, asigna el empleado y las fechas, y guarda con `form.save()`.
 
 `Form` (de `odoo.tests`) carga la vista real y respeta lo que la interfaz hace:
 - ejecuta los **onchange** al asignar cada campo, en el orden en que se asignan;
@@ -97,13 +81,8 @@ contexto (`default_date_start`).
 
 ## Probar permisos
 
-```python
-def _visible(self, usuario, modelo, registros):
-    try:
-        return self.env(user=usuario)[modelo].search([("id", "in", registros.ids)])
-    except AccessError:
-        return self.env[modelo]
-```
+El método `_visible()` de [`tests/test_seguridad.py`](../tests/test_seguridad.py) busca los registros con el
+entorno de otro usuario, `self.env(user=usuario)`, y trata el `AccessError` como "no ve nada".
 
 `search` como el usuario devuelve sólo lo que sus **reglas de registro** le dejan ver; si ni siquiera
 tiene **permiso de acceso** al modelo, Odoo lanza `AccessError` y se cuenta como "no ve nada". Cómo se

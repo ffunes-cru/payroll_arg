@@ -9,8 +9,8 @@ from odoo.tests import Form, TransactionCase, tagged
 
 @tagged("post_install", "-at_install")
 class TestGuiaUsuario(TransactionCase):
-    """Sigue docs/usuario/guia.md con dos empleados cargados como dice la guía (sección 3.1): uno con
-    fecha de inicio de contrato y otro sin ella."""
+    """Sigue la guía de uso (docs/usuario/) con dos empleados cargados como dice
+    docs/usuario/empleados-alta.md: uno con fecha de inicio de contrato y otro sin ella."""
 
     @classmethod
     def setUpClass(cls):
@@ -56,7 +56,7 @@ class TestGuiaUsuario(TransactionCase):
         return form.save()
 
     def _generar(self, lote, empleados):
-        """Botón Generar nóminas del lote.
+        """Botón Generar Recibos del lote.
 
         @param lote hr.payslip.run.
         @param empleados Empleados elegidos.
@@ -98,8 +98,8 @@ class TestGuiaUsuario(TransactionCase):
     # ── G3: plantilla de alta masiva ──
 
     def test_g3_plantilla_de_empleados_se_importa(self):
-        """La plantilla de alta masiva (sección 3.2) se puede importar tal cual: sus CUIL de ejemplo son
-        válidos."""
+        """La plantilla de alta masiva (docs/usuario/empleados-importar.md) se puede importar tal cual: sus
+        CUIL de ejemplo son válidos."""
         exportar = self.env["payroll.arg.employee.wizard"].create({"operation_mode": "export", "export_type": "template"})
         exportar.action_export_excel()
         importar = self.env["payroll.arg.employee.wizard"].create({
@@ -155,7 +155,8 @@ class TestGuiaUsuario(TransactionCase):
     # ── Recorrido: la guía completa ──
 
     def test_recorrido_quincena_completa(self):
-        """Sección 5, 6, 9 y 10: lote, valores del lote, matriz, recibo, exportaciones y cierre."""
+        """Quincena, novedades, revisión, exportación y cierre (docs/usuario/quincena.md y siguientes): lote,
+        valores del lote, matriz, recibo, exportaciones y cierre."""
         lote = self._lote("1° Quincena", "2026-08-01", "2026-08-15")
         self._generar(lote, self.con_contrato)
         recibo = lote.slip_ids
@@ -187,8 +188,8 @@ class TestGuiaUsuario(TransactionCase):
         self.assertEqual(recibo.state, "done")
 
     def test_recorrido_otras_liquidaciones(self):
-        """Sección 8: vacaciones aprobadas por formulario y lotes de Vacaciones, SAC, Liquidación Final,
-        Mensual y Ajustes."""
+        """Liquidaciones especiales (docs/usuario/): vacaciones aprobadas por formulario y lotes de
+        Vacaciones, SAC, Liquidación Final, Mensual y Ajustes."""
         form = Form(self.env["hr.leave"])
         form.employee_id = self.con_contrato
         form.holiday_status_id = self.env.ref("payroll_arg.holiday_status_vacaciones_lct")

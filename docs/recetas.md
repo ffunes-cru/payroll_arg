@@ -6,17 +6,19 @@ documento de `docs/` que corresponda y commitear todo junto.
 
 ## Cambios que no requieren programar
 
-| Quiero… | Dónde |
+Se hacen desde la interfaz y están en las guías:
+
+| Quiero… | Guía |
 |---|---|
-| Actualizar el tope imponible, una alícuota, la ART o un seguro | Compañía, pestaña *Nómina Argentina*. |
-| Cambiar los coeficientes de contribución de un lote | El lote, *Parámetros de Liquidación AFIP / ARCA*. |
-| Nueva escala salarial del convenio | *Categorías Laborales*: cargar el básico y *Actualizar Sueldos de Contratos*. |
-| Nueva escala de Ganancias | *Ganancias: Escalas y Deducciones*: duplicar la anterior y cambiar fechas e importes. |
-| Mismo valor de una novedad para todo el lote | Lote › *Novedades › Valores del Lote* › *Aplicar a todos*. |
-| Feriados del año | Calendario › ausencias globales (sin recurso). |
-| Corregir la retención de Ganancias de un recibo | Recibo › *Override Retención Ganancias*. |
-| Base de contribuciones distinta para un jornalizado | Recibo › *Bruto Mes Anterior Manual*. |
-| Antigüedad reconocida distinta | Recibo › *Override Antigüedad*. |
+| Actualizar el tope imponible, una alícuota, la ART o un seguro | [Cargar los datos de la compañía](administracion/compania.md) |
+| Cambiar los coeficientes de contribución de un lote | [Liquidar una quincena o un mes](usuario/quincena.md) |
+| Nueva escala salarial del convenio | [Cargar convenios y categorías](administracion/convenios.md) |
+| Nueva escala de Ganancias | [Configurar Ganancias](administracion/ganancias.md) |
+| Mismo valor de una novedad para todo el lote | [Cargar las novedades](usuario/novedades.md) |
+| Feriados del año | [Cargar calendarios y feriados](administracion/calendarios.md) |
+| Corregir la retención de Ganancias de un recibo | [Controlar la retención de Ganancias](usuario/ganancias.md) |
+| Base de contribuciones distinta para un jornalizado | [Liquidar una quincena o un mes](usuario/quincena.md) |
+| Antigüedad reconocida distinta | [Revisar un recibo](usuario/recibo-revisar.md) |
 
 ## Agregar un concepto con importe (premio, adicional, descuento)
 
@@ -32,14 +34,15 @@ documento de `docs/` que corresponda y commitear todo junto.
    antigüedad (20) tiene que incluirlo, va antes de 20. Si Ganancias (150) lo tiene que deducir, va
    antes de 150.
 5. Si es una cantidad (horas, días, unidades), sumarla a `QUANTITY_INPUT_CODES` en
-   `models/hr_payslip_run.py`, para que aparezca en la primera matriz.
-6. Test en `tests/test_novedades.py`.
-7. Actualizar la tabla de [Liquidación](liquidacion.md) y regenerar la referencia.
+   [`models/hr_payslip_run.py`](../models/hr_payslip_run.py), para que aparezca en la primera matriz.
+6. Test en [`tests/test_novedades.py`](../tests/test_novedades.py).
+7. Actualizar la tabla de [Liquidación](liquidacion.md) y la de
+   [Cargar las novedades](usuario/novedades.md#novedades-disponibles), y regenerar la referencia.
 
 ## Agregar una novedad automática
 
-1. Calcularla en `hr.payslip._get_period_input_amounts()` (o en un módulo que lo extienda, como
-   `payroll_arg_attendance`) y devolverla en el diccionario `{código: valor}`.
+1. Calcularla en `_get_period_input_amounts()` de [`models/hr_payslip.py`](../models/hr_payslip.py) (o en un
+   módulo que lo extienda, como `payroll_arg_attendance`) y devolverla en el diccionario `{código: valor}`.
 2. Se carga sola al crear el recibo y con *Recargar*. Un valor del lote tiene precedencia.
 3. Documentarla en [Flujos](flujos.md#novedades).
 
@@ -49,13 +52,13 @@ documento de `docs/` que corresponda y commitear todo junto.
 2. Agregarlo a `hr.payslip.get_payroll_dict()`. Las reglas lo leen como `payroll.<clave>`.
 3. Si es obligatorio, la regla hace `raise ValueError("Falta configurar …")`: el motor lo muestra con el
    nombre de la regla.
-4. Documentarlo en [Operación](operacion.md#parámetros-de-la-compañía).
+4. Documentarlo en [Cargar los datos de la compañía](administracion/compania.md).
 
 ## Cambiar una fórmula
 
 1. Editar la regla en el XML, con un comentario de qué cambió y por qué.
-2. Correr `tests/test_recibos_referencia.py`. Si falla, el cambio rompe un recibo de referencia: confirmarlo con el
-   liquidador antes de tocar el test.
+2. Correr [`tests/test_recibos_referencia.py`](../tests/test_recibos_referencia.py). Si falla, el cambio rompe
+   un recibo de referencia: confirmarlo con el liquidador antes de tocar el test.
 3. Si cierra un punto de la [revisión](revision.md), quitar la marca `@bug` del código y el punto del
    documento.
 
@@ -65,33 +68,23 @@ Ver [Tests](tests.md): anatomía, ORM, `Form`, permisos y cómo correrlos.
 
 ## Documentar código
 
-El código se documenta en formato **Doxygen**, en español (mismo criterio que `cotizador` y
-`posventa`). `tests/test_documentacion.py` falla si falta algo; `tools/documentacion.py` dice
-exactamente qué.
+El código se documenta con las etiquetas de **Doxygen** (`@file`, `@param`, `@return`…), en español. Las
+páginas de [código](codigo/index.md) del sitio muestran cada docstring tal cual está escrito.
+[`tests/test_documentacion.py`](../tests/test_documentacion.py) falla si falta algo;
+[`tools/documentacion.py`](../tools/documentacion.py) dice exactamente qué.
 
 - **Archivo:** empieza con un docstring `@file` que dice qué contiene.
 - **Clase y función:** docstring con **qué hace y por qué**, la regla de negocio y la norma (artículo de
   la LCT, ley, CCT). Las unidades de los importes (pesos, horas, días).
 - **Parámetros:** `@param` por cada uno; `@return` si devuelve algo; `@throws` para los errores que ve el
   usuario.
-- **Problemas conocidos:** `@bug <id>` con el id de [revisión](revision.md). Doxygen arma la lista de bugs.
+- **Problemas conocidos:** `@bug <id>` con el id de [revisión](revision.md). Se listan con `grep -rn "@bug" models wizard`.
 - **Constantes de módulo:** comentario `##` arriba.
 - **Reglas salariales** (XML): comentario `#` al principio del código Python con el concepto, la norma
   y los ids de la revisión que la afectan.
 
-```python
-## Tipos de lote quincenales: usan medio tope imponible y la base de contribuciones del mes anterior.
-QUINCENA_TYPES = ("1° Quincena", "2° Quincena", "Quincenal")
-
-
-def _get_tope_imponible(self):
-    """Tope imponible (base máxima, Art. 9 Ley 24.241) de los aportes del trabajador en este recibo.
-
-    @return Importe en pesos (0 = sin tope).
-
-    @bug C9 (docs/revision.md): un lote de SAC usa el tope mensual completo.
-    """
-```
+Un ejemplo completo, con constante, docstring, `@return` y `@bug`: `QUINCENA_TYPES` y
+`_get_tope_imponible()` en [`models/hr_payslip.py`](../models/hr_payslip.py).
 
 ## Actualizar la documentación
 
@@ -100,7 +93,8 @@ def _get_tope_imponible(self):
 | Un modelo, campo, permiso, regla, estructura o método público | Regenerar `docs/referencia.md`. |
 | Una fórmula o un concepto | `docs/liquidacion.md`. |
 | Un tipo de lote, una novedad automática o un paso del proceso | `docs/flujos.md`. |
-| Un parámetro, un menú o un comando | `docs/operacion.md`. |
+| Un parámetro o un menú | La guía de `docs/administracion/` o `docs/usuario/` que lo nombre. |
+| Un comando o una herramienta | `docs/operacion.md`. |
 | Se resolvió o apareció un problema | `docs/revision.md` y la marca `@bug`. |
 | Se respondió una pregunta | Pasarla de `docs/pendientes.md` a `docs/decisiones.md`. |
-| Un importe de los escenarios o un paso que ve el usuario | Regenerar `docs/usuario/resultados.md` y actualizar `docs/usuario/escenarios.md` / `guia.md`. |
+| Un importe de los escenarios o un paso que ve el usuario | Regenerar `docs/usuario/resultados.md` y actualizar `docs/usuario/escenarios.md` y la guía de `docs/usuario/` de ese paso. |

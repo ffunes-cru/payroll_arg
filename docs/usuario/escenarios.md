@@ -12,7 +12,7 @@ mes de un liquidador:
 Cada ejercicio dice qué cargar, qué controlar y qué problema conocido se va a ver. Los importes de
 todos los recibos, línea por línea, están en [Resultados esperados](resultados.md).
 
-Antes de empezar: la instancia tiene que estar preparada ([Preparar una instancia](preparar-instancia.md))
+Antes de empezar: la instancia tiene que estar preparada ([Preparar una instancia](../administracion/instancia-de-prueba.md))
 y conviene haber leído la [Guía de uso](guia.md).
 
 ## Los empleados
