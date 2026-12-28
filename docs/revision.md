@@ -566,6 +566,8 @@ ahora depende `payroll_arg`.
 |---|---|---|
 | T12 | El importador de empleados buscaba sin compañía (y el CUIL por subcadena): con acceso a dos compañías, la fila de una actualizaba al empleado de la otra si compartían legajo o CUIL. | Resuelto: busca en la compañía activa y el CUIL exacto |
 | T13 | Legajo y CUIL sin unicidad: dos empleados activos de la misma compañía podían compartirlos y el F.931 y el LSD salían con personas duplicadas. | Resuelto: `hr_crucianelli` los define, únicos entre los activos de cada compañía (otra compañía del grupo puede repetirlos) |
+| T14 | Forma de pago, obra social, adherentes y lugar de trabajo no tenían `groups` ni estaban en el perfil público: a quien no es de RR. HH. le fallaba cualquier lectura de empleados. | Resuelto: los ve RR. HH. (`hr.group_hr_user`), que incluye a Nómina |
+| T15 | La vista de nómina movía el CUIL a la pestaña Nómina, que el Oficial de RR. HH. no ve: no lo podía cargar. | Resuelto: está en las dos pestañas |
 
 ## Lo que está bien
 

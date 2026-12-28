@@ -30,12 +30,16 @@ class HrEmployee(models.Model):
         ],
         string="Forma de Pago",
         default="3",
+        groups="hr.group_hr_user",
         help="Código de forma de pago ante AFIP",
     )
 
-    health_insurance_id = fields.Many2one("afip.health.insurance", string="Obra Social (RNOS)")
-    health_insurance_adherents = fields.Integer(string="Adherentes Obra Social", default=0)
-    workplace_location = fields.Char(string="Lugar de Trabajo", default="Córdoba")
+    health_insurance_id = fields.Many2one("afip.health.insurance", string="Obra Social (RNOS)",
+                                          groups="hr.group_hr_user")
+    health_insurance_adherents = fields.Integer(string="Adherentes Obra Social", default=0,
+                                                groups="hr.group_hr_user")
+    workplace_location = fields.Char(string="Lugar de Trabajo", default="Córdoba",
+                                     groups="hr.group_hr_user")
     aporte_adicional_ss_monto = fields.Float(
         string="Aporte Adicional Seg. Social ($)",
         default=0.0,

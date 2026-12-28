@@ -2,7 +2,7 @@
 Permisos por perfil: quién ve los menús, los datos sensibles del empleado y los datos de nómina, y
 separación por compañía (ver docs/seguridad.md)."""
 from odoo.exceptions import AccessError
-from odoo.tests import TransactionCase, tagged
+from odoo.tests import Form, TransactionCase, tagged
 
 
 @tagged("post_install", "-at_install")
@@ -122,6 +122,26 @@ class TestSeguridad(TransactionCase):
             return self.env(user=usuario)[modelo].search([("id", "in", registros.ids)])
         except AccessError:
             return self.env[modelo]
+
+    # ── Integración con RR. HH. ──
+
+    def test_t14_usuario_interno_lee_la_ficha_publica(self):
+        """Los datos de pago y obra social son de RR. HH.: no están en el perfil público, y sin `groups` hacían
+        fallar toda lectura de empleados de quien no es de RR. HH."""
+        empleado = self.emp_d1.with_user(self.interno)
+        self.assertEqual(empleado.name, "Empleado D1")
+        for campo in ("payment_type", "health_insurance_id", "health_insurance_adherents", "workplace_location"):
+            with self.assertRaises(AccessError, msg=campo):
+                empleado.read([campo])
+            self.emp_d1.with_user(self.rrhh).read([campo])
+            self.emp_d1.with_user(self.oficial).read([campo])
+
+    def test_t15_rrhh_carga_el_cuil(self):
+        """El Oficial de RR. HH. no ve la pestaña Nómina: el CUIL tiene que seguir en la de datos personales."""
+        for usuario in (self.rrhh, self.oficial):
+            with Form(self.emp_d2.with_user(usuario)) as ficha:
+                ficha.cuil = "20305556603" if usuario == self.oficial else "20384445552"
+        self.assertEqual(self.emp_d2.cuil, "20305556603")
 
     # ── S1: menús ──
 
