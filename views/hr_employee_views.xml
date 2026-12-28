@@ -53,9 +53,10 @@
                 </group>
             </xpath>
 
-            <!-- Legajo y CUIL son de hr_crucianelli (pestañas estándar); el liquidador los ve acá -->
+            <!-- Legajo y CUIL son de hr_crucianelli. El CUIL se repite en vez de moverse: RR. HH. (Oficial) no ve esta
+                 pestaña y lo carga en la de datos personales -->
             <xpath expr="//group[@name='payroll_arg_convenio']/field[@name='health_insurance_id']" position="before">
-                <xpath expr="//field[@name='cuil']" position="move"/>
+                <field name="cuil"/>
                 <xpath expr="//field[@name='legajo']" position="move"/>
             </xpath>
 
